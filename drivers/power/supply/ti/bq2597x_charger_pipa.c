@@ -1121,6 +1121,18 @@ static int bq2597x_get_adc_data(struct bq2597x *bq, int channel,  int *result)
 
 		if (bq->chip_vendor == SC8551)
 			*result = (int)(t * sc8551_adc_lsb[channel]);
+		else if (bq->chip_vendor == BQ25970) {
+		    switch (channel) {
+				case ADC_VBAT:			/* 1.25 mV/LSB */
+				    *result = (*result * 5) / 4;
+						break;
+					case ADC_VBUS:			/* 3.75 mV/LSB */
+						*result = (*result * 15) / 4;
+						break;
+					default:
+						break;
+			}
+		}
 	}
 
 	return 0;
