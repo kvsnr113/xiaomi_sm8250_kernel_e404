@@ -197,7 +197,7 @@ zipbuild() {
         ZIP_NAME="RE404-${DEVICE_NAME}-$(date "+%y%m%d-%H%M").zip"
     fi
 
-    zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools "${TARGET}"* anykernel.sh
+    zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools "${TARGET}"* anykernel.sh sm8250_install.sh
     cd "$KERNEL_DIR"
 }
 
@@ -208,7 +208,7 @@ build_device() {
 
     echo "--- Building for $TARGET ---"
 
-    sed -i "/devicename=/c\devicename=${DEVICE}" "$AK3_DIR/anykernel.sh"
+    sed -i "/DEVICE_TARGET=/c\DEVICE_TARGET=${DEVICE}" "$AK3_DIR/anykernel.sh"
 
     rm -rf out/arch/arm64/boot
 
